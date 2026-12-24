@@ -1,4 +1,4 @@
-# VCMC Bedrock Addon 2.2
+# VCMC Bedrock Addon 3.0
 
 <div align="center">
 
@@ -8,11 +8,21 @@
 
 [Download VCMC](https://antoic.com/app.html) · [Documentation](https://antoic.com/docs/vcmc.html) · [Changelog](https://antoic.com/changelog/vcmc/) · [Discord](https://discord.gg/HA5gKcpsaq)
 
-[![Version](https://img.shields.io/badge/VCMC-2.2-5865F2)](https://antoic.com/changelog/vcmc/)
+[![Version](https://img.shields.io/badge/VCMC-3.0.0-5865F2)](../../releases/latest)
 [![Minecraft](https://img.shields.io/badge/Minecraft-Bedrock-62B47A)](https://www.minecraft.net/)
 [![License](https://img.shields.io/badge/Price-Free-16865B)](https://antoic.com/app.html)
 
 </div>
+
+## Download
+
+| Where you play | Download this file |
+|---|---|
+| **Dedicated Bedrock server** (Aternos, BDS, other hosting) | [**VCMC-SERVER.zip**](https://github.com/narucreations1-hub/Voice-Chat-Minecraft-Bedrock-VCMC-Addon/releases/latest/download/VCMC-SERVER.zip) |
+| **Your own world or a Realm** | [**VCMC-WORLD-REALMS.zip**](https://github.com/narucreations1-hub/Voice-Chat-Minecraft-Bedrock-VCMC-Addon/releases/latest/download/VCMC-WORLD-REALMS.zip) |
+| **Java server** (with or without Geyser) | [VCMC plugin](https://github.com/narucreations1-hub/Voice-Chat-Minecraft-Geyser-Plugin/releases/latest) |
+
+> Use the links above. GitHub's green **Code > Download ZIP** button only downloads this page, not the Addon.
 
 ## What This Repository Contains
 
@@ -29,13 +39,13 @@ Generated `.mcpack` and `.mcaddon` files are distributed through [GitHub Release
 
 ## Requirements
 
-- Minecraft Bedrock with cheats enabled
+- Minecraft Bedrock
 - The VCMC app on every device that will send or receive voice
 - The World or Server behavior pack
 - The shared VCMC resource pack
 - Internet access to the VCMC voice service
 
-VCMC 2.2 is required for the new Realms flow and is recommended for all new features.
+Cheats are not required. The VCMC app 3.0 or newer is recommended: number verification and the server list need it.
 
 ## Choose a Mode
 
@@ -44,24 +54,54 @@ VCMC 2.2 is required for the new Realms flow and is recommended for all new feat
 Use this mode when a player creates the world from Minecraft Bedrock.
 
 1. Add `VCMC - WORLD` and `VCMC - RP` to the world.
-2. The host enables WebSockets and disables **Encrypted WebSockets only** in Minecraft settings.
+2. In Minecraft **Settings > General**, the host turns on **Enable WebSockets** and turns off **Require Encrypted WebSockets**.
 3. Everyone enters the host's room in the VCMC app.
 4. The host copies the generated `/wsserver` command from VCMC and pastes it in Minecraft.
 5. After the world is linked, every guest copies and pastes their own `/vcmc:verify "<code>"` command.
 
-The host is the only player who installs the Addon and uses `/wsserver`. Each guest still verifies their own identity before joining the world's protected voice subroom.
+The host is the only player who installs the Addon and uses `/wsserver`, and has to paste it again every time the world is reopened. Each guest still verifies their own identity before joining the world's protected voice subroom.
 
 ### Dedicated Bedrock Server
 
 Use this mode for BDS, Aternos, or another dedicated Bedrock server.
 
-1. Upload `VCMC - SERVER` and `VCMC - RP`.
-2. On non-Aternos servers, allow `@minecraft/server-net` in `config/default/permissions.json`.
-3. Restart the server and join it from Minecraft.
-4. Add the server in the VCMC app.
-5. Copy `/vcmc:verify "<code>"` from the app and paste it in Minecraft.
+**Aternos**
 
-The Addon creates and restores its protected room automatically. Players do not need an IP, room ID, or room token.
+1. Turn the server off.
+2. In **Files**, open the `packs` folder and upload `VCMC-SERVER.zip` as it is, without extracting it.
+3. In **Worlds > Options**, turn on **Beta APIs**.
+4. Start the server.
+
+**BDS and other hostings**
+
+1. Extract `VCMC-SERVER.zip`. Put `VCMC - SERVER` in `behavior_packs` and `VCMC - RP` in `resource_packs`.
+2. Activate both packs in the world folder:
+
+   `world_behavior_packs.json`
+
+   ```json
+   [{ "pack_id": "75aac439-a878-4dcf-8937-76d3f24d095b", "version": [3, 0, 0] }]
+   ```
+
+   `world_resource_packs.json`
+
+   ```json
+   [{ "pack_id": "2b8862f4-99a4-491f-b4de-457dff3adac5", "version": [3, 0, 0] }]
+   ```
+
+   If you already have other packs there, add these entries to the list instead of replacing it. The `pack_id` stays the same in future updates, so you only change the version.
+3. Add `@minecraft/server-net` to `allowed_modules` in `config/default/permissions.json` (not the `permissions.json` in the main folder), and enable the **Beta APIs** experiment in the world.
+4. Restart the server.
+
+**Join with voice**
+
+1. Join the server from Minecraft and open it in the VCMC app.
+2. Minecraft shows three numbers: tap the one you see in VCMC. You can also copy `/vcmc:verify "<code>"` from the app and paste it in chat.
+3. To check that the Addon is working, type `/vcmc:menu` in chat.
+
+The Addon creates and restores its protected room automatically. Players do not need a room ID or room token.
+
+Server owners can add their server to the public list in the VCMC app: open the list in the app, tap to add a server, and paste the `/vcmc:publish` command it gives you in Minecraft.
 
 ### Minecraft Realms
 
@@ -72,11 +112,12 @@ The Addon creates and restores its protected room automatically. Players do not 
 
 The proxy runs on the user's device; the Realm itself does not need to expose WebSockets.
 
-## VCMC 2.2 Features
+## Features
 
 - Distance and spatial voice data
 - Secure World subrooms
-- Individual player verification
+- Individual player verification, by tapping a number or with a command
+- Public server list in the VCMC app
 - Bidirectional app and Minecraft settings
 - Master and per-player volume
 - Self mute and administrative mute
@@ -89,8 +130,7 @@ The proxy runs on the user's device; the Realm itself does not need to expose We
 - Connection, mute, speaking, and megaphone indicators
 - Legacy compatibility for older VCMC clients
 - Minecraft Realms support
-- Localized starter command books, including Korean
-- `/vcmc:book` for recovering the user or administrator guide
+- Localized command books: ask for one with `/vcmc:book`
 
 ## Player Commands
 
@@ -100,6 +140,7 @@ The visible commands are shared by Addon World, Addon Server, and the Java plugi
 |---|---|
 | `/vcmc:verify "<code>"` | Link the Minecraft player with the personal code shown by VCMC |
 | `/vcmc:menu` | Open voice settings, groups, and per-player volume |
+| `/vcmc:book [user\|admin]` | Get the VCMC command guide |
 | `/vcmc:m [true\|false]` | Toggle or set your own mute state |
 | `/vcmc:groups` | Open the groups menu |
 | `/vcmc:groups create <name> [password]` | Create a voice group |
@@ -116,6 +157,7 @@ These commands require operator permissions.
 | Command | Description |
 |---|---|
 | `/vcmc:admin` | Open the VCMC administration menu |
+| `/vcmc:publish "<code>"` | Add your dedicated server to the VCMC server list, with the code from the app |
 | `/vcmc:mute <player\|selector> <true\|false>` | Force or restore a player's microphone |
 | `/vcmc:groups-settings <group> <global\|external\|environmental> <true\|false>` | Change group audio routing |
 | `/vcmc:groups-admin create <group 1-255>` | Create an administrative group |
