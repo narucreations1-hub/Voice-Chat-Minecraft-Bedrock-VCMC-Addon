@@ -8,7 +8,7 @@
 
 [Download VCMC](https://antoic.com/app.html) · [Documentation](https://antoic.com/docs/vcmc.html) · [Changelog](https://antoic.com/changelog/vcmc/) · [Discord](https://discord.gg/HA5gKcpsaq)
 
-[![Version](https://img.shields.io/badge/VCMC-3.0.0-5865F2)](../../releases/latest)
+[![Version](https://img.shields.io/badge/VCMC-3.0.1-5865F2)](../../releases/latest)
 [![Minecraft](https://img.shields.io/badge/Minecraft-Bedrock-62B47A)](https://www.minecraft.net/)
 [![License](https://img.shields.io/badge/Price-Free-16865B)](https://antoic.com/app.html)
 
@@ -80,13 +80,13 @@ Use this mode for BDS, Aternos, or another dedicated Bedrock server.
    `world_behavior_packs.json`
 
    ```json
-   [{ "pack_id": "75aac439-a878-4dcf-8937-76d3f24d095b", "version": [3, 0, 0] }]
+   [{ "pack_id": "75aac439-a878-4dcf-8937-76d3f24d095b", "version": [3, 0, 1] }]
    ```
 
    `world_resource_packs.json`
 
    ```json
-   [{ "pack_id": "2b8862f4-99a4-491f-b4de-457dff3adac5", "version": [3, 0, 0] }]
+   [{ "pack_id": "2b8862f4-99a4-491f-b4de-457dff3adac5", "version": [3, 0, 1] }]
    ```
 
    If you already have other packs there, add these entries to the list instead of replacing it. The `pack_id` stays the same in future updates, so you only change the version.
